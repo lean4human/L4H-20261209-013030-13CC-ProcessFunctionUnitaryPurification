@@ -24,6 +24,30 @@
           "value": "该题询问每个确定性且逻辑自洽的经典过程能否相干扩张，使任意局域量子干预仍诱导出一个量子信道。它把经典唯一不动点条件与量子过程归一化联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton alphabets and dimensions and one party are allowed. The unitary condition guarantees matched total dimensions. The n=0 empty system is outside the n-party formulation.",
+        "correspondence": {
+          "conclusion": "Existence of finite source and sink, a unit vector and a unitary process whose source-initialized and sink-traced CJ matrix equals the deterministic classical process matrix.",
+          "correspondence": "Finite alphabets are represented by dependent Fin products, U by a complex matrix with orthonormal rows and columns. Local CPTP maps are represented by arbitrary finite Kraus families, trace preservation by completeness, and purification by entrywise matrix equality.",
+          "definitions": "Section II.B Eq. (4) defines process functions. Appendix A Eqs. (A2)–(A4) give the Choi representation and process normalization. Ref. [10] supplies the purification concept.",
+          "hypotheses": "A positive finite number of parties, nonempty independent finite input and output alphabets, and the unique fixed point of the composite with every deterministic local intervention.",
+          "reviewer": "site-review-N8w-hyRzgrNXcXiq1UI7gUv01peparlHMYAaW3-jJAk",
+          "scope": "The existential conjecture as printed in Section VII. The preceding sentence additionally motivates the specific modular-shift construction in Appendix A. MECC, unambiguity and the separate extraction condition are unnecessary hypotheses for the conjecture.",
+          "source_statement": "Ahmed and Kunjwal, Characterizing unitaries via quasi-process functions, arXiv:2610.00579v1, Section VII, Conjecture VII.1, p. 10: “Any process function can be purified to a unitary process.” https://arxiv.org/html/2610.00579v1#S7.Thmconjecture1"
+        },
+        "dependencies": "arXiv:2610.00579v1, §II.B Eq. (4), §VII Theorem VII.1 and Conjecture VII.1, Appendix A Theorem A.1, Corollary A.1 and Eqs. (A1)–(A20), Ref. [10]. Frozen Target.lean independently elaborates with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0.",
+        "domains": "Fin n, independent Fin (d k + 1), finite complex matrices, arbitrary positive finite source/sink dimensions and arbitrary positive finite Kraus counts.",
+        "evidence": {
+          "audit_sha256": "162d2c7c79785cc3384fd260b4652863f1ae11becfc19cf9ec196a4a1f18213e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "539a620b259bd4ba9030ece24f5f1f6b894a5e64e26d6427896fab697fde9c56"
+        },
+        "nonvacuity": "Constant process functions satisfy the antecedent. The basis permutation in A1 gives a full-size candidate and its reduction gives W_ω. The general trace-preservation theorem still needs a checked Lean derivation.",
+        "preparer": "site-publication-bfd02d1327947eab66643989f4df3c21396f1093",
+        "reviewer": "site-review-N8w-hyRzgrNXcXiq1UI7gUv01peparlHMYAaW3-jJAk",
+        "source_sha256": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae",
+        "target_digest": "0b128ee7bddd45a8e0688039492415ce7b3544d24de6ff80b82aa910ef059edb"
+      },
       "source": {
         "authors": [
           "Nasra Daher Ahmed",
@@ -35,7 +59,7 @@
         "revision": "bfd02d1327947eab66643989f4df3c21396f1093",
         "sha256": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b128ee7bddd45a8e0688039492415ce7b3544d24de6ff80b82aa910ef059edb"
     }
   }
