@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-013030-13CC-ProcessFunctionUnitaryPurification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $I_k$ and $O_k$ be nonempty finite alphabets, with products $I$ and $O$. A deterministic map $\\omega:O\\to I$ is a process function if, for every family $h_k:I_k\\to O_k$, there is exactly one $i\\in I$ such that $\\omega((h_k(i_k))_k)=i$.\n\nIts process matrix is\n$$\nW_\\omega=\\sum_{o\\in O}|o\\rangle\\langle o|\\otimes|\\omega(o)\\rangle\\langle\\omega(o)|.\n$$\nMust there exist finite-dimensional source and sink systems $P,F$, a unit source vector $|\\psi\\rangle\\in P$, and a unitary $U:\\mathbb C^O\\otimes P\\to\\mathbb C^I\\otimes F$ with the following properties?\n\n- For every family of local completely positive trace-preserving maps from $\\mathbb C^{I_k}$ to $\\mathbb C^{O_k}$, linking their Choi matrices with the Choi matrix of $U$ gives a completely positive trace-preserving map from $P$ to $F$, as in (A3)–(A4).\n- Feeding $|\\psi\\rangle$ into the source and tracing out the sink from the resulting Choi matrix gives $W_\\omega$.",
+          "title": "Ahmed–Kunjwal conjecture VII.1 on purification of process functions",
+          "value": "This asks whether every deterministic, logically consistent classical process admits a coherent extension that remains a quantum channel under arbitrary local quantum interventions. It connects the classical fixed-point criterion with quantum process normalization."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$。各方的输入、输出字母表 $I_k,O_k$ 为非空有限集，分别记其直积为 $I,O$。若对任意局域干预 $h_k:I_k\\to O_k$，恰有一个 $i\\in I$ 满足 $\\omega((h_k(i_k))_k)=i$，则称确定性映射 $\\omega:O\\to I$ 为过程函数。\n\n其过程矩阵为\n$$\nW_\\omega=\\sum_{o\\in O}|o\\rangle\\langle o|\\otimes|\\omega(o)\\rangle\\langle\\omega(o)|.\n$$\n是否总存在有限维源端和汇端系统 $P,F$、源端单位向量 $|\\psi\\rangle\\in P$ 及酉算子 $U:\\mathbb C^O\\otimes P\\to\\mathbb C^I\\otimes F$，满足以下条件？\n\n- 对任意一族从 $\\mathbb C^{I_k}$ 到 $\\mathbb C^{O_k}$ 的局域完全正且保迹映射，把它们的 Choi 矩阵与 $U$ 的 Choi 矩阵取联结积，得到从 $P$ 到 $F$ 的完全正且保迹映射，见式 (A3)–(A4)。\n- 在源端输入 $|\\psi\\rangle$，再对所得 Choi 矩阵的汇端作偏迹，得到 $W_\\omega$。",
+          "title": "Ahmed–Kunjwal 猜想 VII.1：过程函数的酉过程纯化",
+          "value": "该题询问每个确定性且逻辑自洽的经典过程能否相干扩张，使任意局域量子干预仍诱导出一个量子信道。它把经典唯一不动点条件与量子过程归一化联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nasra Daher Ahmed",
+          "Ravi Kunjwal"
+        ],
+        "locator": "Section VII, Conjecture VII.1, PDF p. 10. “Any process function can be purified to a unitary process.”",
+        "path": "README.md",
+        "prior_credit": "Ahmed and Kunjwal state Theorem VII.1 for a unitary with mutually exclusive control conditions (MECC-U) whose local unitaries in its process-function decomposition satisfy Eq. (25). Lemma VII.1 uses pairwise disjoint local bases for extraction. Eq. (25), as printed, compares vectors with the same output label and allows overlaps at distinct output labels. Appendix A, step 2, proves that (A1)–(A2) give a valid process for the associated MECC function. Theorem A.1 and Corollary A.1 give reversibility and a unitary operator for every process function. Araújo, Feix, Navascués and Brukner give the AF/BW purification example in Ref. [10]. Section VII of the cited v1 reports numerical checks on further functions.",
+        "revision": "bfd02d1327947eab66643989f4df3c21396f1093",
+        "sha256": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae"
+      },
+      "state": "preparing",
+      "target_digest": "0b128ee7bddd45a8e0688039492415ce7b3544d24de6ff80b82aa910ef059edb"
+    }
+  }
 }
