@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singleton alphabets are allowed. The positive party count includes the one-party case.",
+      "clause": "process-function",
+      "conclusion": "Every family of deterministic local interventions has precisely one consistent input string.",
+      "definitions": "Wire d k is Fin (d k + 1), Configuration is the dependent product of those alphabets. Equation (4) in Theorem II.2 is the equality in IsProcessFunction, with the sides interchanged.",
+      "dependencies": "Finite dependent functions and the Lean unique-existence quantifier.",
+      "hypotheses": "The target assumes 0 < n and IsProcessFunction ω.",
+      "nonvacuity": "Constant process functions supply examples of the hypothesis for every choice of nonempty alphabets.",
+      "quantifiers": "Every positive finite number of parties, all independent nonempty finite local alphabets and all deterministic maps satisfying the unique fixed-point criterion.",
+      "scope_and_credit": "Section II.B, Theorem II.2, Eq. (4), citing Baumeler and Wolf [13].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional source or sink is representable. The two orthogonality identities enforce equality of total dimensions.",
+      "clause": "unitary-extension",
+      "conclusion": "A unitary of the indicated type with a normalized source state exists if the full conjecture holds.",
+      "definitions": "GlobalUnitary indexes rows by I × F and columns by O × P. IsUnitaryMatrix checks both U†U = identity and UU† = identity. The norm condition on ψ is the standard complex squared norm.",
+      "dependencies": "Finite complex matrices, conjugation, finite sums and finite-index products.",
+      "hypotheses": "The witness is required to satisfy the first conjunct of IsValidUnitaryProcess and the unit norm equation.",
+      "nonvacuity": "A1 gives an explicit basis permutation for arbitrary ω by reversible modular shifts with P = I and F = O.",
+      "quantifiers": "Existential positive finite source and sink dimensions, an arbitrary complex matrix U and a source state ψ.",
+      "scope_and_credit": "Section VII, Conjecture VII.1 and Appendix A, Theorem and Corollary A.1. Theorem A.1 credits Baumeler [24].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every finite-dimensional CPTP map has a finite Kraus family, including one Kraus operator. All larger ranks and zero-padding are covered.",
+      "clause": "process-validity",
+      "conclusion": "All linked source-to-sink maps are CPTP. The universal equations are the trace-preserving condition, and the linked Kraus representation provides positivity.",
+      "definitions": "Each local operator maps I_k to O_k. The product of their entries contracts with U in linkedKraus. The induced source-to-sink Choi operator is a sum of outer products, and the displayed completeness equation is (A4) after transposition, as in (A8).",
+      "dependencies": "Appendix A Eqs. (A3)–(A8), finite products and sums, complex scalar conjugation.",
+      "hypotheses": "IsTracePreservingFamily is exactly the local Kraus trace-preserving relation. Kraus representations already ensure complete positivity.",
+      "nonvacuity": "Local CPTP maps exist for all of the allowed dimensions, for example prepare a fixed output state and discard the input.",
+      "quantifiers": "For all local finite Kraus ranks and all local Kraus families whose completeness identities hold, for all source basis indices p and q.",
+      "scope_and_credit": "Theorem VII.1 and Appendix A step 2 establish validity for the MECC class. Eq. (25) belongs to the extraction protocol. The conjecture removes the MECC restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula uses the unnormalized Choi convention of (A2)–(A4). All finite dimensions, including singleton alphabets, are included.",
+      "clause": "purification-reduction",
+      "conclusion": "The recovered matrix agrees exactly with W_ω, including its off-diagonal entries.",
+      "definitions": "classicalProcessMatrix has diagonal entry 1 exactly when i = ω(o). reducedProcessMatrix has entries summed over f after contracting the source p with ψ, which is the partial trace over the sink of the source-initialized pure Choi operator.",
+      "dependencies": "Finite sums, complex conjugation, equality of matrices and computational-basis Kronecker deltas.",
+      "hypotheses": "ψ is normalized and U must also satisfy unitary-process validity.",
+      "nonvacuity": "For the reversible embedding A1 and ψ equal to the zero basis vector, the output string is retained in the sink, so its orthogonal record eliminates cross terms and yields exactly W_ω.",
+      "quantifiers": "The same U and ψ witnesses must reproduce the full deterministic process matrix at every output-input matrix entry.",
+      "scope_and_credit": "Conjecture VII.1, Appendix A Eqs. (A1)–(A4), and Araújo, Feix, Navascués and Brukner [10] on unitary purification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "539a620b259bd4ba9030ece24f5f1f6b894a5e64e26d6427896fab697fde9c56",
+  "repository": "lean4human/L4H-20261209-013030-13CC-ProcessFunctionUnitaryPurification",
+  "reviewer_operation": "site-review-N8w-hyRzgrNXcXiq1UI7gUv01peparlHMYAaW3-jJAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper explicitly conjectures purification of any process function, after describing the generalization of the second step of its protocol. The frozen statement and Lean target include exactly the process-function hypothesis, a unitary extension with normalized source, product-CPTP process validity (A3–A4), and return of the full classical CJ matrix upon tracing the sink. The source proof restricts normalization to MECC and the general validity step is conjectured. The earlier Hamming-graph conjecture V.1 and the classification questions of §VIII have distinct scopes. The independently elaborated target contains the complete existence assertion and the reviewed original author credit.",
+  "source_digest": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae",
+  "target_id": "proposition"
+}

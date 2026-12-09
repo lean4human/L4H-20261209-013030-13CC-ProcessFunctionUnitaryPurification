@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $I_k$ and $O_k$ be nonempty finite alphabets, with products $I$ and $O$. A deterministic map $\\omega:O\\to I$ is a process function if, for every family $h_k:I_k\\to O_k$, there is exactly one $i\\in I$ such that $\\omega((h_k(i_k))_k)=i$.",
+      "id": "process-function",
+      "lean_fragment": "∀ h : (k : Fin n) → Wire a k → Wire b k,\n    ∃! i : Configuration a, ω (fun k => h k (i k)) = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist finite-dimensional source and sink systems $P,F$, a unit source vector $|\\psi\\rangle\\in P$, and a unitary $U:\\mathbb C^O\\otimes P\\to\\mathbb C^I\\otimes F$ with the following properties?",
+      "id": "unitary-extension",
+      "lean_fragment": "∃ (p f : ℕ) (U : GlobalUnitary a b (Fin (p + 1)) (Fin (f + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every family of local completely positive trace-preserving maps from $\\mathbb C^{I_k}$ to $\\mathbb C^{O_k}$, linking their Choi matrices with the Choi matrix of $U$ gives a completely positive trace-preserving map from $P$ to $F$, as in (A3)–(A4).",
+      "id": "process-validity",
+      "lean_fragment": "∀ (r : Fin n → ℕ) (K : LocalKraus a b r), IsTracePreservingFamily K →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Feeding $|\\psi\\rangle$ into the source and tracing out the sink from the resulting Choi matrix gives $W_\\omega$.",
+      "id": "purification-reduction",
+      "lean_fragment": "IsValidUnitaryProcess U ∧ reducedProcessMatrix U ψ = classicalProcessMatrix ω",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bfd02d1327947eab66643989f4df3c21396f1093",
+  "reading": {
+    "en": {
+      "contribution": "The target states Conjecture VII.1 for arbitrary positive finite party count and independent nonempty alphabets. It asks for a unitary extension reproducing the entire classical process matrix and satisfying quantum normalization for every product of local CPTP maps.",
+      "credit": "Nasra Daher Ahmed and Ravi Kunjwal, arXiv:2610.00579v1, 30 September 2026, Conjecture VII.1. The fixed-point criterion is credited to Baumeler and Wolf [13]. The reversible embedding in Theorem A.1 is adapted from Baumeler [24]. Reference [10] gives the AF/BW purification, and [21] gives the binary MECC-related family. Appendix A proves the MECC normalization in arbitrary finite alphabet sizes. Full Lean proof of VII.1 remains unverified.",
+      "motivation": "Section VII asks whether every deterministic logically consistent process function admits a quantum unitary purification. The authors give a protocol for MECC unitaries and report numerical checks beyond MECC.",
+      "statement": "Let $n\\ge 1$ and let $I_k$ and $O_k$ be nonempty finite alphabets, with products $I$ and $O$. A deterministic map $\\omega:O\\to I$ is a process function if, for every family $h_k:I_k\\to O_k$, there is exactly one $i\\in I$ such that $\\omega((h_k(i_k))_k)=i$.\n\nIts process matrix is\n$$\nW_\\omega=\\sum_{o\\in O}|o\\rangle\\langle o|\\otimes|\\omega(o)\\rangle\\langle\\omega(o)|.\n$$\nMust there exist finite-dimensional source and sink systems $P,F$, a unit source vector $|\\psi\\rangle\\in P$, and a unitary $U:\\mathbb C^O\\otimes P\\to\\mathbb C^I\\otimes F$ with the following properties?\n\n- For every family of local completely positive trace-preserving maps from $\\mathbb C^{I_k}$ to $\\mathbb C^{O_k}$, linking their Choi matrices with the Choi matrix of $U$ gives a completely positive trace-preserving map from $P$ to $F$, as in (A3)–(A4).\n- Feeding $|\\psi\\rangle$ into the source and tracing out the sink from the resulting Choi matrix gives $W_\\omega$.",
+      "title": "Ahmed–Kunjwal conjecture VII.1 on purification of process functions"
+    },
+    "zh": {
+      "contribution": "目标完整表述 VII.1 的存在性猜想，允许任意正整数方数及独立非空有限字母表，要求酉扩张恢复整个经典过程矩阵，且对任意局域 CPTP 映射族满足量子归一化。",
+      "credit": "Nasra Daher Ahmed 与 Ravi Kunjwal，arXiv:2610.00579v1，2026 年 9 月 30 日，猜想 VII.1。不动点判据归功于 Baumeler 与 Wolf [13]，定理 A.1 的可逆嵌入改编自 Baumeler [24]。文献 [10] 给出 AF/BW 纯化，文献 [21] 给出相关二元族。本文附录 A 证明任意有限字母表下 MECC 的归一化。VII.1 的完整 Lean 证明尚未核实。",
+      "motivation": "第 VII 节询问每个确定性且逻辑自洽的过程函数能否酉纯化。作者给出 MECC 酉算子的构造协议，并报告对更广过程函数的数值核验。",
+      "statement": "设 $n\\ge 1$。各方的输入、输出字母表 $I_k,O_k$ 为非空有限集，分别记其直积为 $I,O$。若对任意局域干预 $h_k:I_k\\to O_k$，恰有一个 $i\\in I$ 满足 $\\omega((h_k(i_k))_k)=i$，则称确定性映射 $\\omega:O\\to I$ 为过程函数。\n\n其过程矩阵为\n$$\nW_\\omega=\\sum_{o\\in O}|o\\rangle\\langle o|\\otimes|\\omega(o)\\rangle\\langle\\omega(o)|.\n$$\n是否总存在有限维源端和汇端系统 $P,F$、源端单位向量 $|\\psi\\rangle\\in P$ 及酉算子 $U:\\mathbb C^O\\otimes P\\to\\mathbb C^I\\otimes F$，满足以下条件？\n\n- 对任意一族从 $\\mathbb C^{I_k}$ 到 $\\mathbb C^{O_k}$ 的局域完全正且保迹映射，把它们的 Choi 矩阵与 $U$ 的 Choi 矩阵取联结积，得到从 $P$ 到 $F$ 的完全正且保迹映射，见式 (A3)–(A4)。\n- 在源端输入 $|\\psi\\rangle$，再对所得 Choi 矩阵的汇端作偏迹，得到 $W_\\omega$。",
+      "title": "Ahmed–Kunjwal 猜想 VII.1：过程函数的酉过程纯化"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-013030-13CC-ProcessFunctionUnitaryPurification",
+  "review_scope": {
+    "boundary_cases": "Singleton alphabets and dimensions and one party are allowed. The unitary condition guarantees matched total dimensions. The n=0 empty system is outside the n-party formulation.",
+    "correspondence": {
+      "conclusion": "Existence of finite source and sink, a unit vector and a unitary process whose source-initialized and sink-traced CJ matrix equals the deterministic classical process matrix.",
+      "correspondence": "Finite alphabets are represented by dependent Fin products, U by a complex matrix with orthonormal rows and columns. Local CPTP maps are represented by arbitrary finite Kraus families, trace preservation by completeness, and purification by entrywise matrix equality.",
+      "definitions": "Section II.B Eq. (4) defines process functions. Appendix A Eqs. (A2)–(A4) give the Choi representation and process normalization. Ref. [10] supplies the purification concept.",
+      "hypotheses": "A positive finite number of parties, nonempty independent finite input and output alphabets, and the unique fixed point of the composite with every deterministic local intervention.",
+      "reviewer": "site-review-N8w-hyRzgrNXcXiq1UI7gUv01peparlHMYAaW3-jJAk",
+      "scope": "The existential conjecture as printed in Section VII. The preceding sentence additionally motivates the specific modular-shift construction in Appendix A. MECC, unambiguity and the separate extraction condition are unnecessary hypotheses for the conjecture.",
+      "source_statement": "Ahmed and Kunjwal, Characterizing unitaries via quasi-process functions, arXiv:2610.00579v1, Section VII, Conjecture VII.1, p. 10: “Any process function can be purified to a unitary process.” https://arxiv.org/html/2610.00579v1#S7.Thmconjecture1"
+    },
+    "dependencies": "arXiv:2610.00579v1, §II.B Eq. (4), §VII Theorem VII.1 and Conjecture VII.1, Appendix A Theorem A.1, Corollary A.1 and Eqs. (A1)–(A20), Ref. [10]. Frozen Target.lean independently elaborates with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0.",
+    "domains": "Fin n, independent Fin (d k + 1), finite complex matrices, arbitrary positive finite source/sink dimensions and arbitrary positive finite Kraus counts.",
+    "nonvacuity": "Constant process functions satisfy the antecedent. The basis permutation in A1 gives a full-size candidate and its reduction gives W_ω. The general trace-preservation theorem still needs a checked Lean derivation.",
+    "preparer": "site-publication-bfd02d1327947eab66643989f4df3c21396f1093",
+    "reviewer": "site-review-N8w-hyRzgrNXcXiq1UI7gUv01peparlHMYAaW3-jJAk",
+    "source_sha256": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae",
+    "target_digest": "0b128ee7bddd45a8e0688039492415ce7b3544d24de6ff80b82aa910ef059edb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nasra Daher Ahmed",
+      "Ravi Kunjwal"
+    ],
+    "locator": "Section VII, Conjecture VII.1, PDF p. 10. “Any process function can be purified to a unitary process.”",
+    "path": "README.md",
+    "prior_credit": "Ahmed and Kunjwal state Theorem VII.1 for a unitary with mutually exclusive control conditions (MECC-U) whose local unitaries in its process-function decomposition satisfy Eq. (25). Lemma VII.1 uses pairwise disjoint local bases for extraction. Eq. (25), as printed, compares vectors with the same output label and allows overlaps at distinct output labels. Appendix A, step 2, proves that (A1)–(A2) give a valid process for the associated MECC function. Theorem A.1 and Corollary A.1 give reversibility and a unitary operator for every process function. Araújo, Feix, Navascués and Brukner give the AF/BW purification example in Ref. [10]. Section VII of the cited v1 reports numerical checks on further functions.",
+    "revision": "bfd02d1327947eab66643989f4df3c21396f1093",
+    "sha256": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae"
+  },
+  "source_digest": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae",
+  "sources": {
+    "README.md": {
+      "sha256": "07bf1eb5fee6b62a6c3c0c983e9514993897a130933f613c536b0b64464d99ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nvariable {n : ℕ}\n\nabbrev Wire (d : Fin n → ℕ) (k : Fin n) := Fin (d k + 1)\nabbrev Configuration (d : Fin n → ℕ) := (k : Fin n) → Wire d k\nabbrev ProcessIndex (a b : Fin n → ℕ) := Configuration b × Configuration a\n\ndef IsProcessFunction {a b : Fin n → ℕ} (ω : Configuration b → Configuration a) : Prop :=\n  ∀ h : (k : Fin n) → Wire a k → Wire b k,\n    ∃! i : Configuration a, ω (fun k => h k (i k)) = i\n\nnoncomputable def basisDelta {X : Type} (x y : X) : ℂ := by\n  classical\n  exact if x = y then 1 else 0\n\n/-- The CJ matrix of the deterministic classical process, in output-input order. -/\nnoncomputable def classicalProcessMatrix {a b : Fin n → ℕ}\n    (ω : Configuration b → Configuration a) : Matrix (ProcessIndex a b) (ProcessIndex a b) ℂ :=\n  fun x y => basisDelta x y * basisDelta x.2 (ω x.1)\n\ndef IsUnitaryMatrix {X Y : Type} [Fintype X] [Fintype Y] (U : Matrix Y X ℂ) : Prop :=\n  (∀ x x', ∑ y, star (U y x) * U y x' = basisDelta x x') ∧\n  (∀ y y', ∑ x, U y x * star (U y' x) = basisDelta y y')\n\nabbrev GlobalUnitary (a b : Fin n → ℕ) (P F : Type) :=\n  Matrix (Configuration a × F) (Configuration b × P) ℂ\n\n/-- Finite Kraus families describe the local completely positive maps. -/\nabbrev LocalKraus (a b r : Fin n → ℕ) :=\n  (k : Fin n) → Wire r k → Matrix (Wire b k) (Wire a k) ℂ\n\ndef IsTracePreservingFamily {a b r : Fin n → ℕ} (K : LocalKraus a b r) : Prop :=\n  ∀ k i j, ∑ l, ∑ o, star (K k l o i) * K k l o j = basisDelta i j\n\n/-- Kraus matrix of the induced source-to-sink map for a joint Kraus index.\n    Its outer products give the positive linked CJ matrix of Eq. (A3). -/\nnoncomputable def linkedKraus {a b r : Fin n → ℕ} {P F : Type}\n    (U : GlobalUnitary a b P F) (K : LocalKraus a b r) (l : Configuration r) :\n    Matrix F P ℂ :=\n  fun f p => ∑ o : Configuration b, ∑ i : Configuration a,\n    U (i, f) (o, p) * ∏ k, K k (l k) (o k) (i k)\n\n/-- Eq. (A4), written as Kraus completeness for every product of local CPTP maps. -/\ndef IsValidUnitaryProcess {a b : Fin n → ℕ} {P F : Type} [Fintype P] [Fintype F]\n    (U : GlobalUnitary a b P F) : Prop :=\n  IsUnitaryMatrix U ∧\n    ∀ (r : Fin n → ℕ) (K : LocalKraus a b r), IsTracePreservingFamily K →\n      ∀ p q, ∑ l : Configuration r, ∑ f : F,\n        star (linkedKraus U K l f p) * linkedKraus U K l f q = basisDelta p q\n\n/-- The reduced CJ matrix after feeding the unit vector ψ to the source and tracing the sink. -/\nnoncomputable def reducedProcessMatrix {a b : Fin n → ℕ} {P F : Type}\n    [Fintype P] [Fintype F] (U : GlobalUnitary a b P F) (ψ : P → ℂ) :\n    Matrix (ProcessIndex a b) (ProcessIndex a b) ℂ :=\n  fun x y => ∑ f : F,\n    (∑ p : P, U (x.2, f) (x.1, p) * ψ p) *\n      star (∑ p : P, U (y.2, f) (y.1, p) * ψ p)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (a b : Fin n → ℕ) (ω : Configuration b → Configuration a),\n      IsProcessFunction ω →\n      ∃ (p f : ℕ) (U : GlobalUnitary a b (Fin (p + 1)) (Fin (f + 1)))\n        (ψ : Fin (p + 1) → ℂ),\n        (∑ x, star (ψ x) * ψ x) = 1 ∧\n          IsValidUnitaryProcess U ∧ reducedProcessMatrix U ψ = classicalProcessMatrix ω\n",
+    "state": "preparing",
+    "target_digest": "0b128ee7bddd45a8e0688039492415ce7b3544d24de6ff80b82aa910ef059edb"
+  },
+  "target_id": "proposition"
+}
